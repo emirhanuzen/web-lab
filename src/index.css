@@ -1,68 +1,135 @@
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --bg: #0d1117;
+  --card: #161b22;
+  --accent: #58a6ff; /* Modern mavi tonu */
+  --text: #c9d1d9;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+body { background-color: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; margin: 0; }
+.container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+
+/* Profil Fotoğrafı Stili */
+.profile-wrapper { margin-bottom: 20px; }
+.profile-img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  object-fit: cover;
+  box-shadow: 0 0 15px rgba(88, 166, 255, 0.3);
 }
 
-body {
-  margin: 0;
+header { text-align: center; padding: 60px 0; }
+header h1 { font-size: 3rem; color: #fff; margin: 10px 0; }
+.subtitle { color: var(--accent); font-size: 1.2rem; }
+
+nav ul { display: flex; justify-content: center; gap: 20px; list-style: none; margin-top: 30px; }
+nav a { text-decoration: none; color: #8b949e; font-weight: bold; }
+nav a:hover { color: var(--accent); }
+
+section { padding: 40px 0; }
+h2 { border-left: 4px solid var(--accent); padding-left: 15px; margin-bottom: 25px; color: #fff; }
+
+.projeler-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+article { 
+  background: var(--card); 
+  padding: 20px; 
+  border-radius: 10px; 
+  border: 1px solid #30363d;
+  transition: 0.3s;
+}
+article:hover { transform: translateY(-5px); border-color: var(--accent); }
+
+.skills-grid { display: flex; flex-direction: column; gap: 10px; }
+.skill-item { background: var(--card); padding: 15px; border-radius: 8px; }
+
+form fieldset { border: none; display: flex; flex-direction: column; gap: 15px; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+input, textarea { 
+  background: #0d1117; border: 1px solid #30363d; padding: 12px; color: white; border-radius: 6px; 
+}
+button { 
+  background: var(--accent); color: white; font-weight: bold; padding: 12px; border: none; border-radius: 6px; cursor: pointer; 
+}
+
+.badge { background: #238636; color: white; font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; margin-bottom: 10px; display: inline-block; }
+.skip-link { position: absolute; top: -100px; left: 10px; background: var(--accent); color: #fff; padding: 10px; z-index: 100; }
+.skip-link:focus { top: 10px; }
+/* Header Sosyal Butonlar */
+.social-links {
+  margin: 15px 0;
   display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
+  justify-content: center;
+  gap: 10px;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+.social-btn {
+  padding: 8px 16px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: opacity 0.3s;
 }
 
-button {
+.github { background-color: #333; color: white; }
+.linkedin { background-color: #0077b5; color: white; }
+
+/* Beyaz kutuyu karanlık temaya uyduruyoruz */
+.github-cta {
+  
+  text-align: center;
+  margin-top: 30px;
+  padding: 30px;
+  background: #1a1d23; /* Diğer kartların arka plan rengine yakın bir ton */
+  border-radius: 12px;
+  border: 1px solid #333; /* Hafif belirginlik için ince çerçeve */
+}
+
+/* "Daha fazla teknik detay..." yazısı için */
+.github-cta p {
+  color: #b0b3b8; /* Beyaz yerine göz yormayan açık gri */
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
+
+/* GitHub Butonu */
+.github-explore-btn {
+  display: inline-block;
+  padding: 12px 28px;
+  background-color: #24292e; /* Klasik GitHub koyusu */
+  color: #ffffff !important;
+  text-decoration: none;
   border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  font-weight: 600;
+  border: 1px solid #444;
+  transition: all 0.3s ease;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+.github-explore-btn:hover {
+  background-color: #333;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.github-explore-btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 12px 24px;
+  background-color: #24292e;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+
+.github-explore-btn:hover {
+  transform: translateY(-2px);
+}
+input:invalid, textarea:invalid {
+  border: 1.5px solid #ff4d4d;
+}
+
+input:focus:invalid {
+  outline: none;
 }
