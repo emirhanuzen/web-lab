@@ -1,135 +1,321 @@
-:root {
-  --bg: #0d1117;
-  --card: #161b22;
-  --accent: #58a6ff; /* Modern mavi tonu */
-  --text: #c9d1d9;
+@import './styles/tokens.css';
+
+/* =========================================
+   GENEL AYARLAR & FLUID TYPOGRAPHY
+   ========================================= */
+body { 
+  background-color: var(--color-bg); 
+  color: var(--color-text); 
+  font-family: var(--font-sans); 
+  font-size: var(--text-base); /* Fluid Typography */
+  line-height: 1.6;
+  margin: 0; 
 }
 
-body { background-color: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; margin: 0; }
-.container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+.container { 
+  max-width: 900px; 
+  margin: 0 auto; 
+  padding: var(--space-xl) var(--space-md); 
+}
 
-/* Profil Fotoğrafı Stili */
-.profile-wrapper { margin-bottom: 20px; }
+/* =========================================
+   HEADER VE PROFİL
+   ========================================= */
+.profile-wrapper { 
+  margin-bottom: var(--space-lg); 
+}
 .profile-img {
   width: 150px;
   height: 150px;
-  border-radius: 50%;
-  border: 3px solid var(--accent);
+  border-radius: var(--radius-full);
+  border: 3px solid var(--color-primary);
   object-fit: cover;
-  box-shadow: 0 0 15px rgba(88, 166, 255, 0.3);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.3); 
 }
 
-header { text-align: center; padding: 60px 0; }
-header h1 { font-size: 3rem; color: #fff; margin: 10px 0; }
-.subtitle { color: var(--accent); font-size: 1.2rem; }
+header { 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center; 
+  padding: var(--space-3xl) 0 var(--space-xl) 0; 
+}
 
-nav ul { display: flex; justify-content: center; gap: 20px; list-style: none; margin-top: 30px; }
-nav a { text-decoration: none; color: #8b949e; font-weight: bold; }
-nav a:hover { color: var(--accent); }
+header h1 { 
+  font-size: var(--text-3xl); /* Fluid Typography */
+  color: var(--color-text); 
+  margin: var(--space-xs) 0; 
+}
 
-section { padding: 40px 0; }
-h2 { border-left: 4px solid var(--accent); padding-left: 15px; margin-bottom: 25px; color: #fff; }
+.subtitle { 
+  color: var(--color-primary); 
+  font-size: var(--text-lg); /* Fluid Typography */
+}
 
-.projeler-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+/* =========================================
+   UYGULAMA 3 & 4: FLEXBOX NAV (MOBILE-FIRST)
+   ========================================= */
+/* Varsayılan olarak (Mobilde) alt alta dizilir */
+nav {
+  width: 100%;
+}
+
+nav ul { 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center;
+  gap: var(--space-sm); 
+  list-style: none; 
+  margin-top: var(--space-xl); 
+  padding: 0;
+  width: 100%;
+}
+
+nav a { 
+  display: block;
+  width: 100%;
+  text-decoration: none; 
+  color: var(--color-muted); 
+  font-weight: bold; 
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+nav a:hover, nav a:focus { 
+  color: var(--color-bg); 
+  background-color: var(--color-primary); 
+}
+
+/* =========================================
+   BÖLÜMLER & BAŞLIKLAR
+   ========================================= */
+section { 
+  padding: var(--space-xl) 0; 
+}
+
+h2 { 
+  border-left: 4px solid var(--color-primary); 
+  padding-left: var(--space-md); 
+  margin-bottom: var(--space-xl); 
+  font-size: var(--text-2xl); /* Fluid Typography */
+  color: var(--color-text); 
+}
+
+/* =========================================
+   UYGULAMA 6: CSS GRID PROJE KARTLARI
+   ========================================= */
+.projeler-grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* PDF'te istenen Responsive Grid */
+  gap: var(--space-lg); 
+}
+
 article { 
-  background: var(--card); 
-  padding: 20px; 
-  border-radius: 10px; 
-  border: 1px solid #30363d;
-  transition: 0.3s;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface); 
+  padding: var(--space-lg); 
+  border-radius: var(--radius-md); 
+  border: 1px solid var(--color-border);
+  transition: transform var(--transition-normal), border-color var(--transition-normal);
 }
-article:hover { transform: translateY(-5px); border-color: var(--accent); }
 
-.skills-grid { display: flex; flex-direction: column; gap: 10px; }
-.skill-item { background: var(--card); padding: 15px; border-radius: 8px; }
+article:hover { 
+  transform: translateY(-5px); 
+  border-color: var(--color-primary); 
+}
 
-form fieldset { border: none; display: flex; flex-direction: column; gap: 15px; }
-.form-group { display: flex; flex-direction: column; gap: 5px; }
+/* =========================================
+   UYGULAMA 5: FLEX YETKİNLİKLER & TOOLBAR
+   ========================================= */
+.skills-grid { 
+  display: flex; 
+  flex-direction: column; 
+  gap: var(--space-sm); 
+}
+
+.skill-item { 
+  background: var(--color-surface); 
+  padding: var(--space-md); 
+  border-radius: var(--radius-md); 
+}
+
+/* Framework ve DB etiketlerinin sarmalanması (Wrap) */
+.sub-skill-tags {
+  display: flex;
+  flex-wrap: wrap; /* Alana sığmazsa alt satıra geçer */
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.sub-skill-tags span {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: var(--text-sm);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.tag-flask, .tag-django, .tag-laravel { border-left: 3px solid var(--color-primary) !important; }
+.tag-db { border-left: 3px solid #2ecc71 !important; }
+
+/* Teknofest Rozeti vb. */
+.badge { 
+  align-self: flex-start;
+  background: #238636; 
+  color: white; 
+  font-size: var(--text-sm); 
+  padding: 4px 10px; 
+  border-radius: var(--radius-full); 
+  margin-bottom: var(--space-sm); 
+  display: inline-block; 
+}
+
+/* =========================================
+   FORM ALANLARI
+   ========================================= */
+form fieldset { 
+  border: none; 
+  display: flex; 
+  flex-direction: column; 
+  gap: var(--space-md); 
+  padding: 0;
+}
+
+.form-group { 
+  display: flex; 
+  flex-direction: column; 
+  gap: var(--space-xs); 
+}
+
 input, textarea { 
-  background: #0d1117; border: 1px solid #30363d; padding: 12px; color: white; border-radius: 6px; 
-}
-button { 
-  background: var(--accent); color: white; font-weight: bold; padding: 12px; border: none; border-radius: 6px; cursor: pointer; 
+  background: var(--color-bg); 
+  border: 1px solid var(--color-border); 
+  padding: var(--space-sm); 
+  color: var(--color-text); 
+  border-radius: var(--radius-sm); 
+  font-family: inherit;
+  font-size: var(--text-base);
 }
 
-.badge { background: #238636; color: white; font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; margin-bottom: 10px; display: inline-block; }
-.skip-link { position: absolute; top: -100px; left: 10px; background: var(--accent); color: #fff; padding: 10px; z-index: 100; }
-.skip-link:focus { top: 10px; }
-/* Header Sosyal Butonlar */
+button { 
+  background: var(--color-primary); 
+  color: var(--color-bg); 
+  font-weight: bold; 
+  padding: var(--space-sm) var(--space-lg); 
+  border: none; 
+  border-radius: var(--radius-sm); 
+  cursor: pointer; 
+  font-size: var(--text-base);
+  transition: background var(--transition-fast);
+}
+
+button:hover {
+  background: var(--color-secondary);
+}
+
+input:invalid, textarea:invalid {
+  border: 1.5px solid var(--color-error);
+}
+
+input:focus:invalid {
+  outline: none;
+}
+
+/* =========================================
+   SOSYAL MEDYA & GITHUB CTA
+   ========================================= */
 .social-links {
-  margin: 15px 0;
+  margin: var(--space-md) 0;
   display: flex;
   justify-content: center;
-  gap: 10px;
+  gap: var(--space-sm);
 }
 
 .social-btn {
   padding: 8px 16px;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   text-decoration: none;
   font-weight: bold;
-  font-size: 0.9rem;
-  transition: opacity 0.3s;
+  font-size: var(--text-sm);
+  transition: opacity var(--transition-fast);
 }
 
 .github { background-color: #333; color: white; }
 .linkedin { background-color: #0077b5; color: white; }
 
-/* Beyaz kutuyu karanlık temaya uyduruyoruz */
 .github-cta {
-  
   text-align: center;
-  margin-top: 30px;
-  padding: 30px;
-  background: #1a1d23; /* Diğer kartların arka plan rengine yakın bir ton */
-  border-radius: 12px;
-  border: 1px solid #333; /* Hafif belirginlik için ince çerçeve */
+  margin-top: var(--space-2xl);
+  padding: var(--space-2xl);
+  background: var(--color-surface); 
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border); 
 }
 
-/* "Daha fazla teknik detay..." yazısı için */
 .github-cta p {
-  color: #b0b3b8; /* Beyaz yerine göz yormayan açık gri */
-  font-size: 1.1rem;
-  margin-bottom: 20px;
+  color: var(--color-muted); 
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-lg);
 }
 
-/* GitHub Butonu */
 .github-explore-btn {
   display: inline-block;
-  padding: 12px 28px;
-  background-color: #24292e; /* Klasik GitHub koyusu */
+  padding: var(--space-sm) var(--space-lg);
+  background-color: #24292e; 
   color: #ffffff !important;
   text-decoration: none;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-weight: 600;
   border: 1px solid #444;
-  transition: all 0.3s ease;
+  transition: all var(--transition-normal);
 }
 
 .github-explore-btn:hover {
   background-color: #333;
   transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-}
-.github-explore-btn {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 12px 24px;
-  background-color: #24292e;
-  color: white;
-  text-decoration: none;
-  border-radius: 6px;
-  font-weight: 600;
-  transition: transform 0.2s;
+  box-shadow: var(--shadow-md);
 }
 
-.github-explore-btn:hover {
-  transform: translateY(-2px);
-}
-input:invalid, textarea:invalid {
-  border: 1.5px solid #ff4d4d;
+/* =========================================
+   ERİŞİLEBİLİRLİK (A11Y)
+   ========================================= */
+.skip-link { 
+  position: absolute; 
+  top: -100px; 
+  left: 10px; 
+  background: var(--color-primary); 
+  color: #fff; 
+  padding: var(--space-sm); 
+  z-index: 100; 
 }
 
-input:focus:invalid {
-  outline: none;
+.skip-link:focus { 
+  top: 10px; 
+}
+
+/* =========================================
+   UYGULAMA 7: TABLET VE MASAÜSTÜ BREAKPOINT
+   ========================================= */
+@media (min-width: 640px) {
+  /* Tablet ve üzerinde menü yan yana dizilir */
+  nav ul {
+    flex-direction: row; 
+    justify-content: center;
+    gap: var(--space-md);
+  }
+
+  nav a {
+    width: auto; 
+    padding: var(--space-xs) var(--space-sm);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Masaüstünde ekstra boşluklar ve ince ayarlar eklenebilir */
+  section {
+    padding: var(--space-2xl) 0;
+  }
 }
